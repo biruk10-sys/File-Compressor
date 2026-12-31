@@ -1,0 +1,25 @@
+This is a sample file for testing the Huffman file compressor.
+The program counts how many times each byte appears in the file.
+Bytes that appear many times get short codes, and rare bytes get long codes.
+After compressing this file, the archive should be smaller than the original.
+After decompressing the archive, the restored file should be exactly the same.
+This is a sample file for testing the Huffman file compressor.
+The program counts how many times each byte appears in the file.
+Bytes that appear many times get short codes, and rare bytes get long codes.
+After compressing this file, the archive should be smaller than the original.
+After decompressing the archive, the restored file should be exactly the same.
+This is a sample file for testing the Huffman file compressor.
+The program counts how many times each byte appears in the file.
+Bytes that appear many times get short codes, and rare bytes get long codes.
+After compressing this file, the archive should be smaller than the original.
+After decompressing the archive, the restored file should be exactly the same.
+This is a sample file for testing the Huffman file compressor.
+The program counts how many times each byte appears in the file.
+Bytes that appear many times get short codes, and rare bytes get long codes.
+After compressing this file, the archive should be smaller than the original.
+After decompressing the archive, the restored file should be exactly the same.
+This is a sample file for testing the Huffman file compressor.
+The program counts how many times each byte appears in the file.
+Bytes that appear many times get short codes, and rare bytes get long codes.
+After compressing this file, the archive should be smaller than the original.
+After decompressing the archive, the restored file should be exactly the same.
