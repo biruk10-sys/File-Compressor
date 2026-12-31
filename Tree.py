@@ -1,6 +1,5 @@
 from node import Node
 
-
 def count_bytes(data):
     freq = {}
     for b in data:
@@ -10,11 +9,8 @@ def count_bytes(data):
             freq[b] = 1
     return freq
 
-
-# used for sorting: first by frequency, then by smallest byte
 def get_key(node):
     return (node.freq, node.smallest)
-
 
 def build_tree(freq):
     nodes = []
@@ -37,7 +33,6 @@ def build_tree(freq):
     return nodes[0]
 
 
-# go down the tree, left is 0 and right is 1
 def make_codes(node, code, codes):
     if node.is_leaf():
         codes[node.byte] = code
