@@ -10,6 +10,7 @@ Huffman coding is a lossless method that gives shorter codes to frequent bytes a
 longer codes to rare bytes. The program is written in Python and does not use any
 compression library.
 
+
 2. Design and Implementation
 
 Compression is performed in four steps. First, the frequency of each byte value is
@@ -44,6 +45,7 @@ stored as the two bytes 9B 00.
 
 4. Prefix Property
 
+
 Each byte is stored only in a leaf, and its code is the path from the root to that
 leaf. If one code were a prefix of another, the path to the second leaf would pass
 through the first leaf. This is impossible because a leaf has no children. Therefore,
@@ -53,6 +55,7 @@ no code is a prefix of another, and the bit stream can be decoded without separa
 
 Each valid file was compressed and then decompressed in a separate process. The
 restored file was compared with the original byte by byte. Sizes are in bytes.
+
 
 Empty file: original 0, archive 7, saved N/A, identical
 1000 copies of A: original 1000, archive 15, saved 98.5%, identical
