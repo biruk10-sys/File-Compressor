@@ -1,0 +1,104 @@
+Huffman File Compressor - Project Report
+Data Structures and Algorithms
+Name:
+ID:
+
+1. Introduction
+
+This project implements a file compressor and decompressor based on Huffman coding.
+Huffman coding is a lossless method that gives shorter codes to frequent bytes and
+longer codes to rare bytes. The program is written in Python and does not use any
+compression library.
+
+2. Design and Implementation
+
+Compression is performed in four steps. First, the frequency of each byte value is
+counted. Second, a leaf node is created for each distinct byte. Third, the two nodes
+with the lowest frequencies are repeatedly removed from a list and joined under a new
+parent until only the root remains. When two frequencies are equal, the node with the
+smallest descendant byte value is chosen first. Fourth, the tree is traversed, adding
+0 for a left edge and 1 for a right edge, and the resulting codes are packed into
+bytes.
+
+The archive begins with a header containing the signature HUF1 and the frequency
+table. During decompression, the same tree is rebuilt from this table and the payload
+is decoded one bit at a time. The output file is written only after decoding has
+succeeded, so a partially restored file is never produced.
+
+3. Huffman Tree for BANANA
+
+The frequencies are A = 3, B = 1 and N = 2. B and N are merged first, giving a node of
+weight 3. This node has the same weight as A. A is placed on the left because its byte
+value (65) is smaller than that of B (66).
+
+           (6)
+          /   \
+        0/     \1
+        A:3    (3)
+              /   \
+            0/     \1
+            B:1    N:2
+
+The codes are A = 0, B = 10 and N = 11. The encoded bits are 10 0 11 0 11 0, which are
+stored as the two bytes 9B 00.
+
+4. Prefix Property
+
+Each byte is stored only in a leaf, and its code is the path from the root to that
+leaf. If one code were a prefix of another, the path to the second leaf would pass
+through the first leaf. This is impossible because a leaf has no children. Therefore,
+no code is a prefix of another, and the bit stream can be decoded without separators.
+
+5. Test Results
+
+Each valid file was compressed and then decompressed in a separate process. The
+restored file was compared with the original byte by byte. Sizes are in bytes.
+
+Empty file: original 0, archive 7, saved N/A, identical
+1000 copies of A: original 1000, archive 15, saved 98.5%, identical
+BANANA: original 6, archive 24, saved -300%, identical
+ABCD: original 4, archive 28, saved -600%, identical
+All 256 byte values: original 256, archive 1691, saved -560.55%, identical
+BANANA 1000 times: original 6000, archive 1156, saved 80.73%, identical
+
+Three damaged archives were also tested: a changed signature, a removed table line
+and a removed final payload byte. Each one produced an error message, and no output
+file was created.
+
+The file containing all 256 byte values becomes much larger. Every byte appears once,
+so every code is 8 bits long and the payload is not reduced, while the header adds a
+large table.
+
+6. Comparison of the Two BANANA Tests
+
+Both inputs have the same proportions of letters, so both produce the same codes. The
+difference is caused by the header. For a single BANANA, the header is 22 bytes and
+the payload is 2 bytes, which is larger than the 6-byte input. For 1000 repetitions,
+the header is 31 bytes and the payload is 1125 bytes. The header is then very small
+compared with the input, so a large saving is achieved.
+
+7. Time and Memory Analysis
+
+Let n be the number of input bytes and k the number of distinct bytes (at most 256).
+
+Frequency counting: O(n)
+Tree construction: O(k^2 log k), since the list is sorted before each of the k - 1 merges
+Code generation: O(k^2) in the worst case, since a code can be k - 1 characters long
+Encoding and decoding: O(nk) in the worst case, which is linear in n because k is bounded
+
+The tree contains 2k - 1 nodes and needs O(k) memory. The code strings need O(k^2)
+memory in the worst case. The input and output are held in memory, which needs O(n).
+
+8. Choice of Data Structure
+
+A sorted list was chosen because it is simple to implement and understand. Each merge
+requires sorting, which costs O(k log k), and removing the first element costs O(k).
+A priority queue (binary heap) would reduce the cost of each merge to O(log k) and the
+total construction cost to O(k log k). Since k never exceeds 256, the difference has
+little effect in practice.
+
+9. Conclusion
+
+The program restored every valid test file exactly and rejected all three damaged
+archives. It reduces the size of large repetitive files, but it can increase the size
+of very small files or files in which all 256 byte values are equally frequent.
