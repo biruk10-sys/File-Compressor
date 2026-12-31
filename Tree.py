@@ -1,7 +1,6 @@
 from node import Node
 
 
-# count how many times each byte appears
 def count_bytes(data):
     freq = {}
     for b in data:
@@ -25,7 +24,6 @@ def build_tree(freq):
     if len(nodes) == 0:
         return None
 
-    # join the two lowest nodes until only the root is left
     while len(nodes) > 1:
         nodes.sort(key=get_key)
         first = nodes.pop(0)
